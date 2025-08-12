@@ -10,6 +10,7 @@ It covers **installation**, **AWS CLI setup**, **first EC2 instance deployment**
 - Install and configure Terraform on Windows/MacOS
 - Setup AWS CLI and credentials
 - Create, modify, and delete AWS resources using Terraform
+- Create AWS S3 buckets and upload objects
 - Understand Terraform workflow (`init`, `plan`, `apply`, `destroy`)
 - Work with Terraform state files
 
@@ -23,7 +24,7 @@ Before you start, ensure you have:
 - **AWS CLI** – [Install AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html)
 - **Terraform** – [Install Terraform](https://developer.hashicorp.com/terraform/downloads)
 - **VSCode** or any code editor
-- Basic understanding of AWS EC2 service
+- Basic understanding of AWS EC2 and S3 services
 
 ---
 
@@ -37,7 +38,9 @@ terraform-basics-aws/
 │ ├── variables.tf # Input variables
 │ ├── outputs.tf # Outputs (e.g., instance public IP)
 │
-├── s3-example/ # Terraform config for S3 bucket
+├── aws-s3/ # Terraform config for S3 bucket
+│ ├── main.tf
+│ ├── sample-data.txt
 │
 └── README.md # Project documentation
 ```
@@ -60,30 +63,52 @@ aws configure
 # Enter AWS Access Key, Secret Key, Region
 ```
 
-### 3️⃣ Initialize Terraform
+## 🖥 EC2 Instance Example
+
+### Initialize Terraform
 
 ```bash
+cd ./aws-ec2
 terraform init
 ```
 
-### 4️⃣ Preview the changes
+### Preview the changes
 
 ```bash
 terraform plan
 ```
 
-### 5️⃣ Apply the configuration
+### Apply the configuration
 
 ```bash
 terraform apply
 # Type "yes" when prompted
 ```
 
-### 6️⃣ Destroy the resources
+### Destroy the resources
 
 ```bash
 terraform destroy
 ```
+
+## 📦 AWS S3 Bucket Example
+
+This example creates:
+
+- An S3 bucket with a random unique suffix
+
+- An S3 object (data.txt) uploaded from a local file
+
+## Steps to run:
+
+```bash
+cd ./aws-s3
+terraform init
+terraform plan
+terraform apply
+```
+
+After deployment, check the AWS S3 console for the created bucket and uploaded file.
 
 ## 📚 Terraform Basics Covered
 
@@ -92,6 +117,8 @@ terraform destroy
 - Resource Definition – Creating AWS resources
 
 - Variables & Outputs – Parameterizing configurations
+
+- Random ID Generator – Ensuring unique resource names
 
 - State Management – Tracking deployed infrastructure
 
