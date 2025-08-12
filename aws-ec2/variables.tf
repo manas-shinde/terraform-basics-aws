@@ -13,5 +13,5 @@ variable "instance_type" {
 variable "ami" {
   description = ""
   type        = string
-  default     = "random"
+  default     = "ami-0c0e147c706360bd7"
 }
